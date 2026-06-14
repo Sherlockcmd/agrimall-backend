@@ -43,7 +43,7 @@ mybatis-plus:
 
 # JWT（与用户需求一致）
 jwt:
-  secret: agrimallSecretKey2026
+  secret:
   expiration: 86400000
 
 # 日志：请求由 {@link com.agrimall.config.RequestLoggingFilter} 输出；SQL 由 MyBatis StdOutImpl 输出
