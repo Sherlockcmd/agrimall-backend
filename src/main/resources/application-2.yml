@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: agrimall-backend
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+      file-size-threshold: 6MB
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 默认与本地 root/root，库名 farmers；可用 MYSQL_DATABASE 覆盖；createDatabaseIfNotExist 无库时自动建库
+    url: jdbc:mysql://${MYSQL_HOST}:${MYSQL_PORT}/${MYSQL_DATABASE:farmers}?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:db/schema-bootstrap.sql
+      data-locations: classpath:db/data.sql
+      continue-on-error: true
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+server:
+  port: 8081
+
+# MyBatis-Plus
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.agrimall.entity
+
+# JWT（与用户需求一致）
+jwt:
+  secret: agrimallSecretKey2026
+  expiration: 86400000
+
+# 日志：请求由 {@link com.agrimall.config.RequestLoggingFilter} 输出；SQL 由 MyBatis StdOutImpl 输出
+logging:
+  level:
+    root: INFO
+    com.agrimall: INFO
